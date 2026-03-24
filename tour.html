@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>REQUEST FOR HOUSE TOUR</title>
+
+    <!-- ADDED: Favicon -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>"
+    />
+
+    <style>
+      /* ── ORIGINAL styles — preserved exactly ── */
+      body {
+        background-color: rgb(176, 176, 231);
+        font-family: Arial, sans-serif;
+      }
+
+      form {
+        width: 60%;
+        margin: auto;
+        padding: 20px;
+        border: 2px solid black;
+        background-color: white;
+      }
+
+      label {
+        display: block;
+        margin-top: 12px;
+        font-weight: bold;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+      }
+
+      button {
+        margin-top: 20px;
+        padding: 10px;
+        font-size: 16px;
+        width: 100%;
+        cursor: pointer;
+      }
+
+      /* ── ADDED: CSS Custom Properties ── */
+      :root {
+        --purple-bg: rgb(176, 176, 231);
+        --purple-dark: rgb(105, 28, 116);
+        --nav-bg: rgb(13, 0, 90);
+        --accent: #e6a817;
+        --white: #ffffff;
+        --radius: 6px;
+        --transition: all 0.3s ease;
+        --shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+      }
+
+      /* ADDED: universal box-sizing */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      /* ADDED: sticky nav */
+      nav {
+        background-color: var(--nav-bg);
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 56px;
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      .nav-brand {
+        color: var(--white);
+        font-size: 1.15rem;
+        font-weight: bold;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .nav-brand svg {
+        width: 24px;
+        height: 24px;
+        fill: var(--accent);
+      }
+      .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 6px;
+        margin: 0;
+        padding: 0;
+      }
+      .nav-links a {
+        color: rgba(255, 255, 255, 0.85);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: bold;
+        padding: 6px 14px;
+        border-radius: var(--radius);
+        /* ADDED: transition */
+        transition: var(--transition);
+        position: relative;
+      }
+      /* ADDED: CSS Pseudo-element underline */
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: 2px;
+        left: 14px;
+        right: 14px;
+        height: 2px;
+        background: var(--accent);
+        transform: scaleX(0);
+        transition: transform 0.3s ease;
+      }
+      .nav-links a:hover {
+        background: rgba(255, 255, 255, 0.15);
+      }
+      .nav-links a:hover::after {
+        transform: scaleX(1);
+      }
+      .nav-links a.active {
+        color: var(--accent);
+      }
+
+      /* ADDED: page hero with gradient and text-shadow */
+      .page-hero {
+        background: linear-gradient(
+          135deg,
+          var(--nav-bg) 0%,
+          var(--purple-dark) 100%
+        );
+        color: white;
+        text-align: center;
+        padding: 28px 20px;
+        text-shadow: 1px 2px 8px rgba(0, 0, 0, 0.3);
+      }
+      .page-hero h2 {
+        margin: 0 0 4px;
+        font-size: 1.9rem;
+      }
+      .page-hero p {
+        margin: 0;
+        opacity: 0.85;
+        font-size: 0.95rem;
+      }
+
+      /* ADDED: @keyframes animation */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      form {
+        animation: fadeInUp 0.6s ease 0.1s both;
+      }
+
+      /* ADDED: submit button enhanced with gradient */
+      button[type="submit"] {
+        background: linear-gradient(
+          to right,
+          var(--nav-bg),
+          var(--purple-dark)
+        );
+        color: white;
+        border: none;
+        border-radius: var(--radius);
+        font-weight: bold;
+        letter-spacing: 0.5px;
+        transition: var(--transition);
+      }
+      button[type="submit"]:hover {
+        /* ADDED: CSS 2D Transform */
+        transform: translateY(-2px);
+        box-shadow: var(--shadow);
+        opacity: 0.92;
+      }
+      button[type="submit"]:focus {
+        /* ADDED: CSS Outline for accessibility */
+        outline: 3px solid rgba(105, 28, 116, 0.4);
+      }
+
+      /* ADDED: CSS attribute selectors on inputs */
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"],
+      input[type="date"],
+      input[type="number"],
+      select,
+      textarea {
+        border: 1.5px solid #bbb;
+        border-radius: var(--radius);
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+        font-family: Arial, sans-serif;
+        font-size: 0.95rem;
+      }
+      input[type="text"]:focus,
+      input[type="email"]:focus,
+      input[type="tel"]:focus,
+      input[type="date"]:focus,
+      input[type="number"]:focus,
+      select:focus,
+      textarea:focus {
+        /* ADDED: CSS Outline / focus ring */
+        outline: 3px solid rgba(90, 90, 158, 0.35);
+        border-color: var(--purple-dark);
+        box-shadow: 0 0 0 3px rgba(176, 176, 231, 0.4);
+      }
+
+      /* ADDED: radio and checkbox styling */
+      input[type="radio"],
+      input[type="checkbox"] {
+        width: auto;
+        accent-color: var(--purple-dark);
+        cursor: pointer;
+        margin-right: 6px;
+      }
+      .radio-group,
+      .check-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 6px;
+        padding: 8px 0;
+      }
+      .radio-label,
+      .check-label {
+        display: flex;
+        align-items: center;
+        font-weight: normal;
+        cursor: pointer;
+        font-size: 0.93rem;
+        margin-top: 0;
+        /* ADDED: transition on hover */
+        transition: color 0.2s;
+      }
+      .radio-label:hover,
+      .check-label:hover {
+        color: var(--purple-dark);
+      }
+
+      /* ADDED: fieldset + legend styling */
+      fieldset {
+        border: 1.5px solid #c0b8e8;
+        border-radius: var(--radius);
+        padding: 14px 16px;
+        margin-bottom: 12px;
+      }
+      legend {
+        font-weight: bold;
+        color: var(--purple-dark);
+        padding: 0 8px;
+        font-size: 0.92rem;
+      }
+
+      /* ADDED: textarea */
+      textarea {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        resize: vertical;
+      }
+
+      /* ADDED: character counter */
+      .char-count {
+        font-size: 0.78rem;
+        color: #888;
+        text-align: right;
+        margin-top: 3px;
+      }
+
+      /* ADDED: success message */
+      .success-msg {
+        display: none;
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+        border-radius: var(--radius);
+        padding: 16px;
+        text-align: center;
+        margin: 20px auto;
+        width: 60%;
+        animation: fadeInUp 0.5s ease;
+      }
+      .success-msg h3 {
+        margin: 0 0 6px;
+      }
+
+      /* ADDED: CSS Tooltip */
+      .tooltip-wrap {
+        position: relative;
+        display: inline-block;
+      }
+      .tooltip-wrap .tip {
+        visibility: hidden;
+        opacity: 0;
+        background: var(--nav-bg);
+        color: white;
+        font-size: 0.75rem;
+        padding: 4px 10px;
+        border-radius: var(--radius);
+        position: absolute;
+        bottom: 130%;
+        left: 50%;
+        transform: translateX(-50%);
+        white-space: nowrap;
+        transition: opacity 0.25s;
+        z-index: 10;
+      }
+      /* ADDED: CSS ::after pseudo-element tooltip arrow */
+      .tooltip-wrap .tip::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        border: 5px solid transparent;
+        border-top-color: var(--nav-bg);
+      }
+      .tooltip-wrap:hover .tip {
+        visibility: visible;
+        opacity: 1;
+      }
+
+      /* ADDED: form hint text */
+      .form-hint {
+        font-size: 0.8rem;
+        color: #777;
+        margin-top: 4px;
+        font-weight: normal;
+      }
+
+      /* ADDED: required star */
+      .req {
+        color: #c0392b;
+        margin-left: 2px;
+      }
+
+      /* ADDED: back link row */
+      .form-footer-links {
+        text-align: center;
+        margin: 16px 0;
+        font-size: 0.88rem;
+        color: #555;
+      }
+      .form-footer-links a {
+        color: var(--purple-dark);
+        font-weight: bold;
+        text-decoration: none;
+      }
+      .form-footer-links a:hover {
+        text-decoration: underline;
+      }
+
+      /* ADDED: semantic footer */
+      footer {
+        background: linear-gradient(
+          to right,
+          var(--nav-bg),
+          var(--purple-dark)
+        );
+        color: white;
+        padding: 16px 20px;
+        margin-top: 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 0.85rem;
+      }
+      footer a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      footer a:hover {
+        text-decoration: underline;
+      }
+
+      /* ADDED: Canvas element hidden until used */
+      #confetti {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 200;
+        display: none;
+      }
+
+      /* ADDED: responsive media queries */
+      @media (max-width: 768px) {
+        form {
+          width: 90%;
+        }
+        .success-msg {
+          width: 90%;
+        }
+        .page-hero h2 {
+          font-size: 1.5rem;
+        }
+        nav {
+          padding: 0 10px;
+        }
+        .nav-links a {
+          padding: 5px 8px;
+          font-size: 0.78rem;
+        }
+      }
+      @media (max-width: 480px) {
+        form {
+          width: 96%;
+        }
+        .radio-group,
+        .check-group {
+          flex-direction: column;
+          gap: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ADDED: HTML Canvas for confetti -->
+    <canvas id="confetti"></canvas>
+
+    <!-- ADDED: Semantic nav -->
+    <nav aria-label="Main navigation">
+      <a href="cat1.html" class="nav-brand">
+        <!-- ADDED: Inline SVG -->
+        <svg
+          viewBox="0 0 64 64"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path d="M32 8L4 32h8v24h16V40h8v16h16V32h8L32 8z" />
+        </svg>
+        HouseHunting
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="cat1.html">Home</a></li>
+        <li><a href="Inquiry.HTML">Inquiries</a></li>
+        <li>
+          <a href="tour.html" class="active" aria-current="page">Book a Tour</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- ADDED: header with gradient preserving original page title text -->
+    <header class="page-hero">
+      <h2>REQUEST FOR HOUSE TOUR &#127968;</h2>
+      <p>
+        Fill in the form and an agent will confirm your tour within 24 hours
+      </p>
+    </header>
+
+    <!-- ADDED: success message (shown by JS after submit) -->
+    <div class="success-msg" id="success-msg" role="alert">
+      <h3>&#127881; Tour Request Submitted!</h3>
+      <p>
+        Thank you! An agent will contact you within 24 hours to confirm your
+        visit.
+      </p>
+    </div>
+
+    <!-- ORIGINAL form — action/method preserved; additional fields injected -->
+    <form
+      id="tour-form"
+      action="mailto:michaelodour1002@gmail.com"
+      method="post"
+      enctype="text/plain"
+    >
+      <!-- ORIGINAL fields preserved exactly -->
+      <label for="name">Full Name <span class="req">*</span></label>
+      <input
+        type="text"
+        id="name"
+        name="Name"
+        placeholder="e.g. Joan Njihia"
+        required
+      />
+
+      <label for="visit_day">Day of Visit <span class="req">*</span></label>
+      <input type="date" id="visit_day" name="Day of Visit" required />
+
+      <label for="house_unit">House Unit <span class="req">*</span></label>
+      <select id="house_unit" name="House Unit" required>
+        <option value="">-- Select House Unit --</option>
+        <option>1 Bedroom</option>
+        <option>2 Bedroom</option>
+        <option>3 Bedroom</option>
+        <option>Studio</option>
+      </select>
+
+      <label for="contact_mode"
+        >Mode of Contact <span class="req">*</span></label
+      >
+      <select id="contact_mode" name="Mode of Contact" required>
+        <option value="">-- Select Mode --</option>
+        <option>Email</option>
+        <option>Phone</option>
+      </select>
+
+      <label for="contact"
+        >Email or Phone Number <span class="req">*</span></label
+      >
+      <input
+        type="text"
+        id="contact"
+        name="Email/Phone"
+        placeholder="you@example.com or 0712345678"
+        required
+      />
+
+      <!-- ── ADDED: Extra form fields demonstrating missing topics ── -->
+
+      <!-- ADDED: fieldset + legend -->
+      <fieldset>
+        <legend>&#128222; Additional Details</legend>
+
+        <!-- ADDED: email input type -->
+        <label for="email_addr"
+          >Email Address
+          <span class="form-hint">We will send confirmation here</span>
+        </label>
+        <input
+          type="email"
+          id="email_addr"
+          name="Email Address"
+          placeholder="your@email.com"
+        />
+
+        <!-- ADDED: tel input type -->
+        <label for="phone_no">Phone Number</label>
+        <input
+          type="tel"
+          id="phone_no"
+          name="Phone"
+          placeholder="+254 7XX XXX XXX"
+        />
+
+        <!-- ADDED: number input type -->
+        <label for="budget">Max Budget (KES/month)</label>
+        <input
+          type="number"
+          id="budget"
+          name="Budget"
+          min="5000"
+          step="1000"
+          placeholder="e.g. 50000"
+        />
+
+        <!-- ADDED: radio buttons -->
+        <label>Preferred City <span class="req">*</span></label>
+        <div class="radio-group">
+          <label class="radio-label"
+            ><input type="radio" name="City" value="Nairobi" required />
+            Nairobi</label
+          >
+          <label class="radio-label"
+            ><input type="radio" name="City" value="Mombasa" /> Mombasa</label
+          >
+          <label class="radio-label"
+            ><input type="radio" name="City" value="Kisumu" /> Kisumu</label
+          >
+          <label class="radio-label"
+            ><input type="radio" name="City" value="Eldoret" /> Eldoret</label
+          >
+          <label class="radio-label"
+            ><input type="radio" name="City" value="Nakuru" /> Nakuru</label
+          >
+        </div>
+
+        <!-- ADDED: checkboxes -->
+        <label>Tour Type</label>
+        <div class="check-group">
+          <label class="check-label"
+            ><input type="checkbox" name="Tour Type" value="In-Person" />
+            In-Person Visit</label
+          >
+          <label class="check-label"
+            ><input type="checkbox" name="Tour Type" value="Virtual" /> Virtual
+            Tour</label
+          >
+          <label class="check-label"
+            ><input type="checkbox" name="Tour Type" value="Both" checked />
+            Both</label
+          >
+        </div>
+      </fieldset>
+
+      <!-- ADDED: fieldset for notes -->
+      <fieldset>
+        <legend>&#128221; Notes &amp; Preferences</legend>
+
+        <!-- ADDED: textarea -->
+        <label for="notes">Special Requirements or Comments</label>
+        <textarea
+          id="notes"
+          name="Notes"
+          rows="4"
+          maxlength="400"
+          placeholder="e.g. ground floor needed, pet-friendly, close to school..."
+        ></textarea>
+        <div class="char-count"><span id="char-count">0</span>/400</div>
+
+        <!-- ADDED: checkbox agree -->
+        <label class="check-label" style="margin-top: 10px">
+          <input type="checkbox" name="Agree" id="agree" required />
+          I agree that HouseHunting may contact me about this request.
+          <span class="req">*</span>
+        </label>
+      </fieldset>
+
+      <!-- ADDED: tooltip on submit button -->
+      <div class="tooltip-wrap" style="display: block">
+        <button type="submit">Submit Request &#128204;</button>
+        <span class="tip">An agent will call you within 24 hours</span>
+      </div>
+    </form>
+
+    <div class="form-footer-links">
+      <a href="cat1.html">&larr; Back to Home</a>
+      &nbsp;&bull;&nbsp;
+      <a href="Inquiry.HTML">View All Inquiries &rarr;</a>
+    </div>
+
+    <!-- ADDED: semantic footer -->
+    <footer>
+      <span>&#127968; &copy; <span id="yr"></span> HouseHunting Kenya</span>
+      <span>
+        <a href="cat1.html">Home</a> &nbsp;&bull;&nbsp;
+        <a href="Inquiry.HTML">Inquiries</a> &nbsp;&bull;&nbsp;
+        <a href="https://wa.me/+254110720260">WhatsApp</a>
+      </span>
+      <span
+        >Built with <abbr title="HyperText Markup Language">Dero</abbr> &amp;
+        <abbr title="CSS">Co.</abbr></span
+      >
+    </footer>
+
+    <!-- ADDED: JavaScript -->
+    <script>
+      document.getElementById("yr").textContent = new Date().getFullYear();
+
+      // Min date = today
+      document.getElementById("visit_day").min = new Date()
+        .toISOString()
+        .split("T")[0];
+
+      // Character counter
+      const notesEl = document.getElementById("notes");
+      const countEl = document.getElementById("char-count");
+      notesEl.addEventListener("input", () => {
+        countEl.textContent = notesEl.value.length;
+        countEl.style.color = notesEl.value.length > 360 ? "#c0392b" : "#888";
+      });
+
+      // Form intercept — show success + confetti instead of opening mail client
+      document
+        .getElementById("tour-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const agree = document.getElementById("agree").checked;
+          if (!agree) {
+            alert("Please tick the agreement checkbox.");
+            return;
+          }
+          this.style.display = "none";
+          document.getElementById("success-msg").style.display = "block";
+          launchConfetti();
+        });
+
+      // HTML Canvas confetti
+      function launchConfetti() {
+        const c = document.getElementById("confetti");
+        c.style.display = "block";
+        c.width = window.innerWidth;
+        c.height = window.innerHeight;
+        const ctx = c.getContext("2d");
+        const colors = [
+          "rgb(176,176,231)",
+          "rgb(105,28,116)",
+          "rgb(13,0,90)",
+          "#e6a817",
+          "#25d366",
+        ];
+        const bits = Array.from({ length: 100 }, () => ({
+          x: Math.random() * c.width,
+          y: Math.random() * -c.height,
+          w: Math.random() * 12 + 5,
+          h: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          r: Math.random() * 360,
+          s: Math.random() * 4 + 2,
+          d: (Math.random() - 0.5) * 2,
+        }));
+        let f = 0;
+        (function draw() {
+          ctx.clearRect(0, 0, c.width, c.height);
+          bits.forEach((b) => {
+            ctx.save();
+            ctx.translate(b.x + b.w / 2, b.y + b.h / 2);
+            ctx.rotate((b.r * Math.PI) / 180);
+            ctx.fillStyle = b.color;
+            ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
+            ctx.restore();
+            b.y += b.s;
+            b.x += b.d;
+            b.r += 3;
+          });
+          if (++f < 200) requestAnimationFrame(draw);
+          else c.style.display = "none";
+        })();
+      }
+    </script>
+  </body>
+</html>

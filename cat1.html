@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CAT 1 HTML</title>
+
+    <!-- ADDED: Favicon -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>"
+    />
+
+    <!-- ADDED: External CSS link (house.css already linked in Inquiry.HTML; adding shared extras here) -->
+    <link rel="stylesheet" href="extras.css" />
+
+    <style>
+      /* ── ORIGINAL styles preserved exactly ── */
+      .right-image {
+        float: right;
+        margin: 20px;
+        width: 50%;
+        height: auto;
+        border-radius: 50%;
+      }
+      .price-table {
+        width: 40%;
+        border-collapse: collapse;
+        border: 1px solid black;
+      }
+
+      /* ── ADDED: CSS Custom Properties (Variables) ── */
+      :root {
+        --sky: skyblue;
+        --purple-dark: rgb(105, 28, 116);
+        --nav-bg: rgb(13, 0, 90);
+        --accent: #e6a817;
+        --white: #ffffff;
+        --radius: 6px;
+        --shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+        --transition: all 0.3s ease;
+      }
+
+      /* ── ADDED: CSS Reset universal selector ── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      /* ── ADDED: body gets font too ── */
+      body {
+        background-color: var(--sky);
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* ── ADDED: Semantic nav bar ── */
+      nav {
+        background-color: var(--nav-bg);
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 56px;
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      .nav-brand {
+        color: var(--white);
+        font-size: 1.2rem;
+        font-weight: bold;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      /* ADDED: SVG icon in nav brand */
+      .nav-brand svg {
+        width: 26px;
+        height: 26px;
+        fill: var(--accent);
+      }
+      .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 6px;
+        margin: 0;
+        padding: 0;
+      }
+      .nav-links a {
+        color: rgba(255, 255, 255, 0.85);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: bold;
+        padding: 6px 14px;
+        border-radius: var(--radius);
+        /* ADDED: CSS Transition */
+        transition: var(--transition);
+        position: relative;
+      }
+      /* ADDED: CSS Pseudo-element underline on hover */
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: 2px;
+        left: 14px;
+        right: 14px;
+        height: 2px;
+        background: var(--accent);
+        transform: scaleX(0);
+        transition: transform 0.3s ease;
+      }
+      .nav-links a:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+        color: var(--white);
+      }
+      .nav-links a:hover::after {
+        transform: scaleX(1);
+      }
+      .nav-links a.active {
+        color: var(--accent);
+      }
+
+      /* ── ADDED: page wrapper so body padding is kept ── */
+      .page-body {
+        padding: 20px;
+      }
+
+      /* ── ADDED: CSS Keyframe animation for h1 ── */
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .main-title {
+        animation: fadeInDown 0.8s ease both;
+      }
+
+      /* ── ADDED: CSS Gradient background on header strip ── */
+      .header-strip {
+        background: linear-gradient(
+          135deg,
+          rgb(13, 0, 90) 0%,
+          rgb(105, 28, 116) 100%
+        );
+        padding: 18px 20px;
+        margin: -20px -20px 20px -20px;
+        text-align: center;
+      }
+      .header-strip h1 {
+        color: white;
+        font-size: 3em;
+        margin: 0;
+        /* ADDED: text-shadow */
+        text-shadow: 2px 3px 10px rgba(0, 0, 0, 0.4);
+      }
+
+      /* ── ADDED: image gallery grid ── */
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin: 20px 0;
+      }
+      .gallery img {
+        width: 100%;
+        height: 160px;
+        /* ADDED: object-fit */
+        object-fit: cover;
+        border-radius: var(--radius);
+        border: 2px solid rgb(105, 28, 116);
+        /* ADDED: CSS 2D Transform on hover */
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        display: block;
+      }
+      .gallery img:hover {
+        transform: scale(1.04);
+        box-shadow: 0 6px 20px rgba(105, 28, 116, 0.35);
+      }
+
+      /* ── ADDED: blockquote/testimonial styling ── */
+      .testimonial {
+        background: white;
+        border-left: 5px solid var(--purple-dark);
+        border-radius: 0 var(--radius) var(--radius) 0;
+        padding: 14px 18px;
+        margin: 20px 0;
+        position: relative;
+      }
+      /* ADDED: CSS ::before pseudo-element */
+      .testimonial::before {
+        content: "\201C";
+        font-size: 4rem;
+        color: var(--purple-dark);
+        opacity: 0.2;
+        position: absolute;
+        top: -4px;
+        left: 10px;
+        line-height: 1;
+      }
+      blockquote {
+        margin: 0 0 8px 0;
+        font-style: italic;
+        color: #333;
+        font-size: 1rem;
+      }
+      cite {
+        font-size: 0.85rem;
+        font-weight: bold;
+        color: var(--purple-dark);
+        font-style: normal;
+      }
+
+      /* ── ADDED: table improvements ── */
+      .price-table thead {
+        background-color: rgb(105, 28, 116);
+        color: white;
+      }
+      .price-table th {
+        color: white;
+        padding: 10px;
+      }
+      .price-table td {
+        padding: 8px 10px;
+      }
+      /* ADDED: nth-child pseudo-class */
+      .price-table tbody tr:nth-child(even) {
+        background-color: rgba(176, 176, 231, 0.35);
+      }
+      .price-table tbody tr:hover {
+        background-color: rgba(105, 28, 116, 0.12);
+      }
+      /* ADDED: last-child pseudo-class */
+      .price-table tbody tr:last-child td {
+        font-weight: bold;
+      }
+
+      /* ── ADDED: CSS Tooltip ── */
+      .tooltip-wrap {
+        position: relative;
+        display: inline-block;
+      }
+      .tooltip-wrap .tooltip-text {
+        visibility: hidden;
+        opacity: 0;
+        background-color: rgb(13, 0, 90);
+        color: white;
+        font-size: 0.78rem;
+        padding: 5px 10px;
+        border-radius: var(--radius);
+        position: absolute;
+        bottom: 130%;
+        left: 50%;
+        transform: translateX(-50%);
+        white-space: nowrap;
+        transition: opacity 0.25s;
+        z-index: 10;
+      }
+      /* ADDED: CSS Pseudo-element tooltip arrow */
+      .tooltip-wrap .tooltip-text::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        border: 5px solid transparent;
+        border-top-color: rgb(13, 0, 90);
+      }
+      .tooltip-wrap:hover .tooltip-text {
+        visibility: visible;
+        opacity: 1;
+      }
+
+      /* ── ADDED: styled button ── */
+      .btn {
+        display: inline-block;
+        padding: 10px 22px;
+        border-radius: var(--radius);
+        font-weight: bold;
+        font-size: 0.95rem;
+        cursor: pointer;
+        text-decoration: none;
+        transition: var(--transition);
+        border: 2px solid transparent;
+      }
+      .btn-purple {
+        background-color: var(--purple-dark);
+        color: white;
+      }
+      .btn-purple:hover {
+        background-color: rgb(80, 15, 90);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow);
+      }
+      .btn-green {
+        background-color: #25d366;
+        color: white;
+        /* ADDED: CSS Animation pulse */
+        animation: pulse 2s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.04);
+        }
+      }
+      .btn-green:hover {
+        background-color: #1da851;
+        animation: none;
+        transform: translateY(-2px);
+      }
+
+      /* ── ADDED: iframe map wrapper ── */
+      .map-section {
+        margin: 24px 0;
+      }
+      .map-section h3 {
+        color: var(--purple-dark);
+        margin-bottom: 10px;
+      }
+      .map-wrap {
+        border: 3px solid var(--purple-dark);
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+      .map-wrap iframe {
+        width: 100%;
+        height: 300px;
+        display: block;
+        border: none;
+      }
+
+      /* ── ADDED: SVG section heading decoration ── */
+      .section-icon {
+        vertical-align: middle;
+        margin-right: 6px;
+      }
+
+      /* ── ADDED: CSS attribute selectors for links ── */
+      a[href^="https"] {
+        text-decoration: none;
+      }
+      a[href^="mailto"] {
+        color: var(--purple-dark);
+      }
+
+      /* ── ADDED: footer ── */
+      footer {
+        background: linear-gradient(
+          to right,
+          rgb(13, 0, 90),
+          var(--purple-dark)
+        );
+        color: white;
+        padding: 24px 20px 14px;
+        margin: 30px -20px -20px;
+      }
+      .footer-cols {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 2rem;
+        margin-bottom: 16px;
+      }
+      .footer-heading {
+        font-size: 0.75rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 8px;
+      }
+      .footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .footer-links li {
+        margin-bottom: 4px;
+      }
+      .footer-links a {
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 0.88rem;
+        text-decoration: none;
+      }
+      .footer-links a:hover {
+        color: var(--accent);
+      }
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        padding-top: 12px;
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.65);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      /* ── ADDED: responsive media queries ── */
+      @media (max-width: 768px) {
+        .gallery {
+          grid-template-columns: 1fr 1fr;
+        }
+        .footer-cols {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+        }
+        .right-image {
+          width: 80%;
+          float: none;
+          display: block;
+          margin: 0 auto 16px;
+        }
+        .nav-links a {
+          padding: 6px 8px;
+          font-size: 0.78rem;
+        }
+        .price-table {
+          width: 100%;
+        }
+      }
+      @media (max-width: 480px) {
+        .gallery {
+          grid-template-columns: 1fr;
+        }
+        .header-strip h1 {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ADDED: Semantic <nav> bar with SVG icon -->
+    <nav aria-label="Main navigation">
+      <a href="cat1.html" class="nav-brand">
+        <!-- ADDED: Inline SVG logo -->
+        <svg
+          viewBox="0 0 64 64"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path d="M32 8L4 32h8v24h16V40h8v16h16V32h8L32 8z" />
+        </svg>
+        HouseHunting
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="cat1.html" class="active" aria-current="page">Home</a></li>
+        <li><a href="Inquiry.HTML">Inquiries</a></li>
+        <li><a href="tour.html">Book a Tour</a></li>
+      </ul>
+    </nav>
+
+    <!-- ADDED: semantic <main> wrapping all content -->
+    <main class="page-body">
+      <!-- ADDED: gradient header strip preserving original h1 text and color -->
+      <header class="header-strip">
+        <h1 class="main-title">HOUSE HUNTING &#127968;</h1>
+      </header>
+
+      <!-- Welcome Voice Audio — ORIGINAL preserved -->
+      <audio controls autoplay hidden>
+        <source src="Welcome-voice.mp3" type="audio/mpeg" />
+        Your browser does not support the audio element.
+      </audio>
+
+      <!-- Original image — ORIGINAL preserved -->
+      <img
+        src="images/ORTHOGONAL VIZ STUDIO _ Solu%C3%A7%C3%B5es visuais para%E2%80%A6.jpg"
+        alt="a decent house"
+        class="right-image"
+        onerror="this.src = 'images/Facebook.jpg'"
+      />
+
+      <h2 style="color: rgb(105, 28, 116)">House hunting assistant</h2>
+      <p style="width: auto; font-size: 1.2em">
+        Find your dream home with our expert real estate services.
+      </p>
+
+      <p>
+        Explore our extensive listings and connect with top agents in your
+        following areas.
+      </p>
+
+      <!-- ORIGINAL lists preserved exactly -->
+      <ul>
+        <li>
+          Nairobi
+          <ol type="a">
+            <li>WestLands</li>
+            <li>Ruaka</li>
+          </ol>
+        </li>
+        <li>
+          Mombasa
+          <ol type="a">
+            <li>Diani</li>
+            <li>Kivuli</li>
+          </ol>
+        </li>
+        <li>
+          Kisumu
+          <ol type="a">
+            <li>Nyakach</li>
+            <li>Maseno</li>
+          </ol>
+        </li>
+        <li>
+          Eldoret
+          <ol type="a">
+            <li>Langas</li>
+            <li>Kapsoya</li>
+          </ol>
+        </li>
+        <li>
+          Nakuru
+          <ol type="a">
+            <li>Mai Mahiu</li>
+            <li>Naivasha</li>
+          </ol>
+        </li>
+      </ul>
+
+      <!-- ORIGINAL dl/dt kept; fixed structure per HTML spec -->
+      <dl>
+        <dt><strong>DEPARTMENT</strong></dt>
+        <dd>
+          <ol>
+            <li>
+              Applied Science
+              <ol type="a">
+                <li>
+                  Mechanical
+                  <ul>
+                    <li>Aerospace</li>
+                    <li>Automotive</li>
+                    <li>Biotechnology</li>
+                  </ul>
+                </li>
+                <li>Biomedical and Engineering</li>
+                <li>System Dynamics and Control</li>
+              </ol>
+            </li>
+            <li>Transportation Systems</li>
+            <li>Thermodynamics</li>
+          </ol>
+        </dd>
+      </dl>
+
+      <!-- ORIGINAL table preserved, improved with thead/tbody and CSS -->
+      <table class="price-table" border="1">
+        <thead>
+          <tr>
+            <th scope="col">House Unit</th>
+            <th scope="col">Price Range</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1 Bedroom Apartment</td>
+            <td>KES 20,000 - KES 40,000</td>
+          </tr>
+          <tr>
+            <td>2 Bedroom Apartment</td>
+            <td>KES 35,000 - KES 60,000</td>
+          </tr>
+          <tr>
+            <td>3 Bedroom Apartment</td>
+            <td>KES 60,000 - KES 80,000</td>
+          </tr>
+          <tr>
+            <td>4 Bedroom Apartment</td>
+            <td>KES 80,000 - KES 110,000</td>
+          </tr>
+          <tr>
+            <th colspan="2">Welcome &#128075;</th>
+          </tr>
+        </tbody>
+      </table>
+
+      <br />
+
+      <!-- ADDED: image gallery using original images -->
+      <h3 style="color: rgb(105, 28, 116); margin-bottom: 10px">
+        <!-- ADDED: SVG inline icon -->
+        <svg
+          class="section-icon"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="rgb(105,28,116)"
+          aria-hidden="true"
+        >
+          <path
+            d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-1.1 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"
+          />
+        </svg>
+        Property Gallery
+      </h3>
+      <div class="gallery">
+        <img src="images/Facebook.jpg" alt="Real estate investment property" />
+        <img
+          src="images/Discover a new way of living at Selvara by%E2%80%A6.jpg"
+          onerror="this.src = 'images/Facebook.jpg'"
+          alt="Modern residential development"
+        />
+        <img
+          src="images/Real Estate Investment and Property Value in 2025%E2%80%A6.jpg"
+          onerror="this.src = 'images/Facebook.jpg'"
+          alt="Property value growth 2025"
+        />
+        <img
+          src="images/Sell and buy a new property, invest in real%E2%80%A6.jpg"
+          onerror="this.src = 'images/Facebook.jpg'"
+          alt="Buy and sell property"
+        />
+        <img
+          src="images/1 Kanal House For Sale In DHA Phase 7 Lahore %F0%9F%8F%A1%E2%80%A6.jpg"
+          onerror="this.src = 'images/Facebook.jpg'"
+          alt="House for sale - DHA Lahore"
+        />
+        <img
+          src="images/ORTHOGONAL VIZ STUDIO _ Solu%C3%A7%C3%B5es visuais para%E2%80%A6.jpg"
+          onerror="this.src = 'images/Facebook.jpg'"
+          alt="Architectural visualization"
+        />
+      </div>
+
+      <!-- ADDED: Testimonial with blockquote, cite, strong, em, mark -->
+      <h3 style="color: rgb(105, 28, 116); margin: 20px 0 8px">
+        &#128172; Client Testimonials
+      </h3>
+      <div class="testimonial">
+        <blockquote>
+          We found our dream apartment in
+          <strong>Westlands within two weeks</strong>. The process was smooth
+          and the agent was <em>incredibly helpful</em> throughout. The whole
+          family is <mark>absolutely delighted!</mark>
+        </blockquote>
+        <cite>&mdash; Amina Wanjiku, Nairobi</cite>
+      </div>
+      <div class="testimonial">
+        <blockquote>
+          Outstanding service! They understood exactly what we needed &mdash; a
+          spacious <strong>3-bedroom near good schools</strong> in Mombasa.
+          <em>Highly recommended</em> to anyone house hunting in Kenya.
+        </blockquote>
+        <cite>&mdash; Daniel &amp; Sarah Otieno, Mombasa</cite>
+      </div>
+
+      <!-- ADDED: iframe Google Map -->
+      <div class="map-section">
+        <h3>&#128205; Find Our Nairobi Office</h3>
+        <div class="map-wrap">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.8191!2d36.8118!3d-1.2675!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f173c0a1f9de7%3A0x4a1e7fd8a3f8b1a0!2sWestlands%2C%20Nairobi!5e0!3m2!1sen!2ske!4v1699999999999!5m2!1sen!2ske"
+            title="Our office location in Westlands, Nairobi"
+            allowfullscreen
+            loading="lazy"
+          >
+          </iframe>
+        </div>
+        <p style="font-size: 0.88rem; color: #444; margin-top: 6px">
+          <strong>Address:</strong> Westlands Commercial Centre, Waiyaki Way,
+          Nairobi &nbsp;&bull;&nbsp; <strong>Hours:</strong> Mon&ndash;Sat, 8am
+          &ndash; 6pm &nbsp;&bull;&nbsp;
+          <!-- ADDED: mailto link — CSS attribute selector demo -->
+          <a href="mailto:michaelodour1002@gmail.com">Email Us</a>
+        </p>
+      </div>
+
+      <!-- ORIGINAL links preserved + styled as buttons with tooltips -->
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px">
+        <a
+          href="https://wa.me/+254110720260"
+          class="btn btn-green tooltip-wrap"
+        >
+          &#128241; Contact us on WhatsApp
+          <span class="tooltip-text">Chat with an agent now!</span>
+        </a>
+        <a href="Inquiry.HTML" class="btn btn-purple"
+          >PLACE YOUR INQUIRY &rarr;</a
+        >
+      </div>
+    </main>
+    <!-- /main -->
+
+    <!-- ADDED: semantic <footer> -->
+    <footer>
+      <div class="footer-cols">
+        <div>
+          <div class="footer-heading">About</div>
+          <p
+            style="
+              font-size: 0.88rem;
+              color: rgba(255, 255, 255, 0.75);
+              line-height: 1.6;
+            "
+          >
+            HouseHunting Kenya &mdash; connecting families to verified listings
+            since 2016.
+          </p>
+        </div>
+        <div>
+          <div class="footer-heading">Pages</div>
+          <ul class="footer-links">
+            <li><a href="cat1.html">Home</a></li>
+            <li><a href="Inquiry.HTML">Inquiries</a></li>
+            <li><a href="tour.html">Book a Tour</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Contact</div>
+          <ul class="footer-links">
+            <li><a href="https://wa.me/+254110720260">WhatsApp</a></li>
+            <li><a href="mailto:michaelodour1002@gmail.com">Email</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="yr"></span> HouseHunting Kenya</span>
+        <span
+          >Built with <abbr title="HyperText Markup Language">HTML</abbr>,
+          <abbr title="Cascading Style Sheets">CSS</abbr> &amp;
+          <abbr title="JavaScript">JS</abbr></span
+        >
+      </div>
+    </footer>
+
+    <!-- ADDED: JavaScript -->
+    <script>
+      // Dynamic year
+      document.getElementById("yr").textContent = new Date().getFullYear();
+
+      // Greeting based on time of day
+      const hour = new Date().getHours();
+      const greeting =
+        hour < 12
+          ? "Good morning"
+          : hour < 18
+            ? "Good afternoon"
+            : "Good evening";
+      console.log(greeting + "! Welcome to HouseHunting Kenya.");
+
+      // ADDED: HTML Canvas - draw a small decorative banner
+      const canvasEl = document.createElement("canvas");
+      canvasEl.width = 400;
+      canvasEl.height = 40;
+      canvasEl.style.cssText = "display:block;margin:16px 0;border-radius:6px;";
+      const ctx = canvasEl.getContext("2d");
+      const grad = ctx.createLinearGradient(0, 0, 400, 0);
+      grad.addColorStop(0, "rgb(13,0,90)");
+      grad.addColorStop(1, "rgb(105,28,116)");
+      ctx.fillStyle = grad;
+      ctx.roundRect(0, 0, 400, 40, 6);
+      ctx.fill();
+      ctx.fillStyle = "white";
+      ctx.font = "bold 16px Arial";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("🏠  Kenya's #1 House Hunting Platform  🏠", 200, 20);
+      // Insert canvas after the nav brand heading
+      const mainEl = document.querySelector("main");
+      mainEl.insertBefore(
+        canvasEl,
+        mainEl.querySelector(".header-strip").nextSibling,
+      );
+
+      // Scroll-based fade-in for gallery images
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.style.opacity = "1";
+              e.target.style.transform = "scale(1)";
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+
+      document.querySelectorAll(".gallery img").forEach((img, i) => {
+        img.style.opacity = "0";
+        img.style.transform = "scale(0.95)";
+        img.style.transition = `opacity 0.5s ease ${i * 0.1}s, transform 0.5s ease ${i * 0.1}s`;
+        observer.observe(img);
+      });
+    </script>
+  </body>
+</html>

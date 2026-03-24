@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PLACE YOUR INQUIRY</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127968;</text></svg>"
+    />
+    <link rel="stylesheet" href="house.css" />
+    <style>
+      :root {
+        --purple: #5a5a9e;
+        --nav-bg: rgb(13, 0, 90);
+        --purple-dark: rgb(105, 28, 116);
+        --accent: #e6a817;
+        --radius: 6px;
+        --transition: all 0.3s ease;
+      }
+      nav {
+        background-color: var(--nav-bg);
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 56px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      .nav-brand {
+        color: white;
+        font-size: 1.15rem;
+        font-weight: bold;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .nav-brand svg {
+        width: 24px;
+        height: 24px;
+        fill: var(--accent);
+      }
+      .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 6px;
+        margin: 0;
+        padding: 0;
+      }
+      .nav-links a {
+        color: rgba(255, 255, 255, 0.85);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: bold;
+        padding: 6px 14px;
+        border-radius: var(--radius);
+        transition: var(--transition);
+        position: relative;
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: 2px;
+        left: 14px;
+        right: 14px;
+        height: 2px;
+        background: var(--accent);
+        transform: scaleX(0);
+        transition: transform 0.3s ease;
+      }
+      .nav-links a:hover {
+        background: rgba(255, 255, 255, 0.15);
+        color: white;
+      }
+      .nav-links a:hover::after {
+        transform: scaleX(1);
+      }
+      .nav-links a.active {
+        color: var(--accent);
+      }
+
+      .page-hero {
+        background: linear-gradient(
+          to right,
+          var(--nav-bg),
+          var(--purple-dark)
+        );
+        color: white;
+        text-align: center;
+        padding: 28px 20px;
+        text-shadow: 1px 2px 8px rgba(0, 0, 0, 0.3);
+      }
+      .page-hero h1 {
+        margin: 0 0 4px;
+        font-size: 2rem;
+      }
+      .page-hero p {
+        margin: 0;
+        opacity: 0.85;
+        font-size: 0.95rem;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .container {
+        animation: fadeIn 0.6s ease both;
+      }
+
+      .anchor-nav {
+        display: flex;
+        gap: 10px;
+        margin: 12px 20px;
+        flex-wrap: wrap;
+      }
+      .anchor-btn {
+        background: var(--purple);
+        color: white;
+        padding: 6px 16px;
+        border-radius: var(--radius);
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: bold;
+        transition: var(--transition);
+      }
+      .anchor-btn:hover {
+        background: var(--purple-dark);
+        transform: translateY(-2px);
+      }
+
+      .blockquote-card {
+        background: white;
+        border-left: 4px solid var(--purple-dark);
+        border-radius: 0 var(--radius) var(--radius) 0;
+        padding: 12px 14px;
+        margin-top: 14px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        position: relative;
+      }
+      .blockquote-card::before {
+        content: "\201C";
+        font-size: 3rem;
+        color: var(--purple-dark);
+        opacity: 0.18;
+        position: absolute;
+        top: -6px;
+        left: 8px;
+        line-height: 1;
+      }
+      blockquote {
+        margin: 0 0 6px;
+        font-style: italic;
+        color: #444;
+        font-size: 0.88rem;
+      }
+      cite {
+        font-size: 0.8rem;
+        font-weight: bold;
+        color: var(--purple-dark);
+        font-style: normal;
+      }
+
+      .tooltip-wrap {
+        position: relative;
+        display: inline-block;
+      }
+      .tooltip-wrap .tooltip-text {
+        visibility: hidden;
+        opacity: 0;
+        background: var(--nav-bg);
+        color: white;
+        font-size: 0.75rem;
+        padding: 4px 10px;
+        border-radius: var(--radius);
+        position: absolute;
+        bottom: 130%;
+        left: 50%;
+        transform: translateX(-50%);
+        white-space: nowrap;
+        transition: opacity 0.25s;
+        z-index: 10;
+      }
+      .tooltip-wrap .tooltip-text::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        border: 5px solid transparent;
+        border-top-color: var(--nav-bg);
+      }
+      .tooltip-wrap:hover .tooltip-text {
+        visibility: visible;
+        opacity: 1;
+      }
+
+      .scroll-top {
+        position: fixed;
+        bottom: 1.5rem;
+        right: 1.5rem;
+        width: 40px;
+        height: 40px;
+        background: var(--purple-dark);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        font-size: 1.1rem;
+        cursor: pointer;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        transition: var(--transition);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 99;
+      }
+      .scroll-top:hover {
+        background: var(--nav-bg);
+        transform: translateY(-3px);
+      }
+
+      footer {
+        background: linear-gradient(
+          to right,
+          var(--nav-bg),
+          var(--purple-dark)
+        );
+        color: white;
+        padding: 16px 20px;
+        margin-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 0.85rem;
+      }
+      footer a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      footer a:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 600px) {
+        .page-hero h1 {
+          font-size: 1.4rem;
+        }
+        nav {
+          padding: 0 10px;
+        }
+        .nav-links a {
+          padding: 5px 8px;
+          font-size: 0.78rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Main navigation">
+      <a href="cat1.html" class="nav-brand">
+        <svg
+          viewBox="0 0 64 64"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path d="M32 8L4 32h8v24h16V40h8v16h16V32h8L32 8z" />
+        </svg>
+        HouseHunting
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="cat1.html">Home</a></li>
+        <li>
+          <a href="Inquiry.HTML" class="active" aria-current="page"
+            >Inquiries</a
+          >
+        </li>
+        <li><a href="tour.html">Book a Tour</a></li>
+      </ul>
+    </nav>
+
+    <header class="page-hero" id="page-top">
+      <h1>&#128203; Place Your Inquiry</h1>
+      <p>Active property inquiries &mdash; find your match below</p>
+    </header>
+
+    <div class="anchor-nav">
+      <a href="#page-bottom" class="anchor-btn">Jump to Bottom &darr;</a>
+      <a href="cat1.html" class="anchor-btn">&larr; Back to Home</a>
+    </div>
+
+    <div style="padding: 0 20px 20px">
+      <div class="container">
+        <!-- Table Section -->
+        <div class="table-section">
+          <table>
+            <thead>
+              <tr>
+                <th rowspan="2">Name</th>
+                <th rowspan="2">Type of house Unit</th>
+                <th rowspan="2">When to move-in</th>
+                <th colspan="2">Mode of contact</th>
+              </tr>
+              <tr>
+                <th>Email</th>
+                <th>Phone</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Joan Njihia</td>
+                <td>1 Bedroom</td>
+                <td>in one week</td>
+                <td>jnjihia@gmail.com</td>
+                <td>078736613</td>
+              </tr>
+              <tr>
+                <td>Joan Njihia</td>
+                <td>1 Bedroom</td>
+                <td>in one week</td>
+                <td>jnjihia@gmail.com</td>
+                <td>078736613</td>
+              </tr>
+              <tr>
+                <td>Joan Njihia</td>
+                <td>1 Bedroom</td>
+                <td>in one week</td>
+                <td>jnjihia@gmail.com</td>
+                <td>078736613</td>
+              </tr>
+              <tr>
+                <td>Joan Njihia</td>
+                <td>1 Bedroom</td>
+                <td>in one week</td>
+                <td>jnjihia@gmail.com</td>
+                <td>078736613</td>
+              </tr>
+              <tr>
+                <td>Joan Njihia</td>
+                <td>1 Bedroom</td>
+                <td>in one week</td>
+                <td>jnjihia@gmail.com</td>
+                <td>078736613</td>
+              </tr>
+              <tr>
+                <td>Joan Njihia</td>
+                <td>1 Bedroom</td>
+                <td>in one week</td>
+                <td>jnjihia@gmail.com</td>
+                <td>078736613</td>
+              </tr>
+              <tr>
+                <td>Joan Njihia</td>
+                <td>1 Bedroom</td>
+                <td>in one week</td>
+                <td>jnjihia@gmail.com</td>
+                <td>078736613</td>
+              </tr>
+              <tr>
+                <td>Joan Njihia</td>
+                <td>1 Bedroom</td>
+                <td>in one week</td>
+                <td>jnjihia@gmail.com</td>
+                <td>078736613</td>
+              </tr>
+              <tr>
+                <td>Joan Njihia</td>
+                <td>1 Bedroom</td>
+                <td>in one week</td>
+                <td>jnjihia@gmail.com</td>
+                <td>078736613</td>
+              </tr>
+              <tr>
+                <td>Joan Hivatalia</td>
+                <td>1 Bedroom</td>
+                <td>in one week</td>
+                <td>jnjihia@gmail.com</td>
+                <td>078736613</td>
+              </tr>
+              <tr>
+                <td>Joan Njihia</td>
+                <td>1 Bedroom</td>
+                <td>in one week</td>
+                <td>jnjihia@gmail.com</td>
+                <td>078736613</td>
+              </tr>
+              <tr>
+                <td>Joan Njihia</td>
+                <td>1 Bedroom</td>
+                <td>in one week</td>
+                <td>jnjihia@gmail.com</td>
+                <td>078736613</td>
+              </tr>
+              <tr>
+                <td>Joan Njihia</td>
+                <td>1 Bedroom</td>
+                <td>in one week</td>
+                <td>jnjihia@gmail.com</td>
+                <td>078736613</td>
+              </tr>
+              <tr>
+                <td>Joan Njihia</td>
+                <td>1 Bedroom</td>
+                <td>in one week</td>
+                <td>jnjihia@gmail.com</td>
+                <td>078736613</td>
+              </tr>
+              <tr>
+                <td>Joan Njihia</td>
+                <td>1 Bedroom</td>
+                <td>in one week</td>
+                <td>jnjihia@gmail.com</td>
+                <td>078736613</td>
+              </tr>
+              <tr>
+                <td>Joan Njihia</td>
+                <td>1 Bedroom</td>
+                <td>in one week</td>
+                <td>jnjihia@gmail.com</td>
+                <td>078736613</td>
+              </tr>
+              <tr>
+                <td>Joan Njihia</td>
+                <td>1 Bedroom</td>
+                <td>in one week</td>
+                <td>jnjihia@gmail.com</td>
+                <td>078736613</td>
+              </tr>
+              <tr>
+                <td>Joan Njihia</td>
+                <td>1 Bedroom</td>
+                <td>in one week</td>
+                <td>jnjihia@gmail.com</td>
+                <td>078736613</td>
+              </tr>
+              <tr>
+                <td>Joan Njihia</td>
+                <td>1 Bedroom</td>
+                <td>in one week</td>
+                <td>jnjihia@gmail.com</td>
+                <td>078736613</td>
+              </tr>
+              <tr>
+                <td>Joan Njihia</td>
+                <td>1 Bedroom</td>
+                <td>in one week</td>
+                <td>jnjihia@gmail.com</td>
+                <td>078736613</td>
+              </tr>
+              <tr>
+                <td>Joan Njihia</td>
+                <td>1 Bedroom</td>
+                <td>in one week</td>
+                <td>jnjihia@gmail.com</td>
+                <td>078736613</td>
+              </tr>
+              <tr>
+                <td>Joan Njihia</td>
+                <td>1 Bedroom</td>
+                <td>in one week</td>
+                <td>jnjihia@gmail.com</td>
+                <td>078736613</td>
+              </tr>
+              <tr>
+                <td>Joan Njihia</td>
+                <td>1 Bedroom</td>
+                <td>in one week</td>
+                <td>jnjihia@gmail.com</td>
+                <td>078736613</td>
+              </tr>
+              <tr>
+                <td>Joan Njihia</td>
+                <td>1 Bedroom</td>
+                <td>in one week</td>
+                <td>jnjihia@gmail.com</td>
+                <td>078736613</td>
+              </tr>
+              <tr>
+                <td>Joan Njihia</td>
+                <td>1 Bedroom</td>
+                <td>in one week</td>
+                <td>jnjihia@gmail.com</td>
+                <td>078736613</td>
+              </tr>
+              <tr>
+                <td colspan="5" class="download-link">
+                  <a
+                    href="download_agreement.pdf"
+                    download
+                    class="tooltip-wrap"
+                  >
+                    &#128229; Download agreement file
+                    <span class="tooltip-text">Saves a PDF to your device</span>
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Video Section -->
+        <div class="video-section">
+          <div class="video-container">
+            <h3>Welcome to House Hunting</h3>
+            <video controls autoplay muted loop>
+              <source src="welcome-video.mp4" type="video/mp4" />
+              <source src="welcome-video.webm" type="video/webm" />
+              Your browser does not support the video tag.
+            </video>
+            <p
+              style="
+                margin-top: 10px;
+                text-align: center;
+                font-size: 14px;
+                color: #666;
+              "
+            >
+              Click play to hear our welcome message
+            </p>
+          </div>
+          <div class="blockquote-card">
+            <blockquote>
+              Found my <strong>perfect 2-bedroom</strong> in Ruaka within days.
+              <em>Absolutely seamless experience!</em>
+            </blockquote>
+            <cite>&mdash; Grace M., Nairobi</cite>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="page-bottom" style="padding: 0 20px 20px">
+      <div class="navigation">
+        <a href="#page-top">Go to Top &uarr;</a>
+        <a href="cat1.html">&larr; Back</a>
+        <a href="tour.html">BOOK A QUICK HOUSE TOUR &#127968;</a>
+        <h2 style="display: inline">&#128511;</h2>
+        <h2 style="display: inline">&#128526;</h2>
+      </div>
+    </div>
+
+    <footer>
+      <span>&#127968; &copy; <span id="yr"></span> HouseHunting Kenya</span>
+      <span>
+        <a href="cat1.html">Home</a> &nbsp;&bull;&nbsp;
+        <a href="tour.html">Book a Tour</a> &nbsp;&bull;&nbsp;
+        <a href="https://wa.me/+254110720260">WhatsApp</a>
+      </span>
+      <span
+        >Built with <abbr title="HTML">HTML</abbr> &amp;
+        <abbr title="CSS">CSS</abbr></span
+      >
+    </footer>
+
+    <button
+      class="scroll-top"
+      id="scrollBtn"
+      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+      aria-label="Scroll to top"
+    >
+      &#8593;
+    </button>
+
+    <script>
+      document.getElementById("yr").textContent = new Date().getFullYear();
+      const btn = document.getElementById("scrollBtn");
+      window.addEventListener("scroll", () => {
+        btn.style.display = window.scrollY > 300 ? "flex" : "none";
+      });
+    </script>
+  </body>
+</html>
